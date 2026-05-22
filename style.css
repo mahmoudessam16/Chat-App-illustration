@@ -1,0 +1,330 @@
+:root {
+  /* Primary */
+  --purple-300: hsl(276, 100%, 81%); /* Sub-heading at the top of the app UI */
+  --purple-600: hsl(276, 55%, 52%); /* Chat on the left */
+
+  --pink-500: hsl(293, 100%, 63%);
+  --purple-500: hsl(264, 100%, 61%);
+
+  /* Neutral */
+  --white: hsl(0, 100%, 100%);
+
+  --gray-100: hsl(270, 20%, 96%); /* App background */
+  --gray-300: hsl(206, 6%, 79%); /* Placeholder text */
+  --gray-500: hsl(270, 7%, 64%); /* Chat on the right paragraph */
+
+  --purple-950: hsl(
+    271,
+    36%,
+    24%
+  ); /* Main heading / Submit button background */
+
+  --pink-400: hsl(289, 100%, 72%); /* Radio button outline */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Rubik", sans-serif;
+  background-color: white;
+}
+
+.container {
+  width: 60%;
+  min-height: 100vh;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bg-left,
+.bg-right {
+  position: absolute;
+  width: 600px;
+  height: 700px;
+  z-index: -1;
+}
+
+.bg-left {
+  background-image: linear-gradient(
+    to right,
+    var(--purple-500),
+    var(--pink-400)
+  );
+  top: 0;
+  left: -130px;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 50%;
+}
+
+.bg-right {
+  background-image: linear-gradient(to right, var(--gray-100));
+  bottom: 0;
+  right: -200px;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+}
+
+.container .info h1 {
+  color: var(--purple-950);
+  margin-bottom: 20px;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.container .info p {
+  color: var(--gray-500);
+  width: 450px;
+  line-height: 1.5;
+}
+
+.container .mobile {
+  width: 240px;
+  height: 480px;
+  background-color: var(--gray-100);
+  border-radius: 25px;
+  box-shadow:
+    0px 0px 0px 10px white,
+    15px 20px 20px 0px var(--gray-300);
+  border: 1px solid var(--gray-300);
+  position: relative;
+}
+
+.container .mobile::before {
+  position: absolute;
+  content: "";
+  width: 60%;
+  height: 32px;
+  background-color: white;
+  top: -10px;
+  left: 50%;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.container .mobile .top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  top: 0px;
+  padding: 0 10px;
+  padding-top: 20px;
+  background-image: linear-gradient(
+    to right,
+    var(--purple-500),
+    var(--pink-400)
+  );
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  height: 70px;
+}
+
+.container .mobile .top-bar .user-info {
+  display: flex;
+  align-items: center;
+}
+
+.container .mobile .top-bar .user-info img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--white);
+  margin-right: 7px;
+  margin-left: 3px;
+}
+
+.container .mobile .top-bar .user-info .user-info-text h2 {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.container .mobile .top-bar .user-info .user-info-text p {
+  font-size: 10px;
+  color: var(--gray-300);
+}
+
+.container .mobile .top-bar .user-info .user-info-text h2,
+.container .mobile .top-bar .user-info i,
+.container .mobile .top-bar .dots-icon i {
+  color: var(--white);
+  cursor: pointer;
+}
+
+.container .mobile .left-msgs p {
+  width: 60%;
+  font-size: 9px;
+  margin: 10px;
+  background-color: #e9e1e18e;
+  color: var(--purple-600);
+  padding: 6px;
+  border-radius: 8px 8px 8px 2px;
+}
+
+.container .mobile .dogs-imgs {
+  display: flex;
+  margin: 15px 10px 0 0;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.container .mobile .dogs-imgs img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.container .mobile .right-msgs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.container .mobile .right-msgs p:first-child {
+  margin-top: 10px;
+}
+
+.container .mobile .right-msgs p {
+  font-size: 9px;
+  width: 60%;
+  margin: 5px 10px;
+  color: var(--gray-500);
+  background-color: var(--white);
+  padding: 6px;
+  border-radius: 8px 8px 2px 8px;
+}
+
+.container .mobile .right-msgs p:last-child {
+  width: fit-content;
+}
+
+.container .mobile .left-msgs.one p {
+  margin: 8px !important;
+}
+
+.container .mobile .left-radio > div {
+  display: flex;
+  width: 70%;
+  margin: 8px;
+  font-size: 10px;
+  align-items: center;
+  background-image: linear-gradient(
+    to right,
+    var(--purple-500),
+    var(--pink-500)
+  );
+  padding: 6px;
+  border-radius: 8px 8px 8px 2px;
+}
+
+.container .mobile .left-radio > div input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--pink-400);
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+  margin-right: 5px;
+}
+
+.container .mobile .left-radio > div span.price {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin-left: auto;
+}
+
+.container .mobile .left-radio > div span:first-of-type {
+  font-size: 9px;
+  color: var(--gray-100);
+}
+
+.container .mobile .input {
+  width: 100%;
+  margin: 10px;
+}
+
+.container .mobile .input input {
+  position: absolute;
+  bottom: 10px;
+  width: 94%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 15px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  z-index: 0;
+}
+
+.container .mobile .input input::placeholder {
+  font-size: 11px;
+  color: var(--gray-300);
+}
+
+.container .mobile .input i {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  right: 12px;
+  bottom: 14px;
+  color: white;
+  z-index: 1;
+  background-color: var(--purple-950);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 1300px) {
+  .container {
+    width: 80%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .container {
+    flex-direction: column;
+  }
+  .bg-right {
+    bottom: -211px;
+    right: -418px;
+    border-top-left-radius: 36%;
+    border-top-right-radius: 50%;
+    width: 600px;
+  }
+  .bg-left {
+    top: -280px;
+    left: -384px;
+    border-bottom-left-radius: 86%;
+    border-bottom-right-radius: 51%;
+  }
+
+  .container .info {
+    text-align: center;
+  }
+
+  .container .info h1 {
+    font-size: 28px;
+  }
+
+  .container .info p {
+    width: fit-content;
+    font-size: 14px;
+  }
+}
